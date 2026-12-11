@@ -1,0 +1,208 @@
+---
+import { site } from "../config/site";
+---
+
+<header class="site-header" data-site-header>
+  <a class="brand-mark" href="/#home" aria-label="Andreily Collections home" data-home-link>
+    <img src="/logo.svg" width="154" height="36" alt="Andreily Collections" />
+  </a>
+
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a class="nav-link" href="#collections" data-nav-section="collections">Collections</a>
+    <a class="nav-link" href="#about" data-nav-section="about">About</a>
+    <a class="nav-link" href="#contact" data-nav-section="contact">Contact</a>
+    <a class="button button--light nav-cta" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
+      Get Your Wears
+    </a>
+  </nav>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+    data-menu-toggle
+  >
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true" inert data-mobile-menu>
+    <div class="mobile-menu__inner">
+      <a class="mobile-menu__link" href="#collections" data-nav-section="collections">Collections</a>
+      <a class="mobile-menu__link" href="#about" data-nav-section="about">About</a>
+      <a class="mobile-menu__link" href="#contact" data-nav-section="contact">Contact</a>
+      <a class="button button--dark mobile-menu__cta" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
+        Get Your Wears
+      </a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    z-index: 50;
+    inset: 0 0 auto;
+    display: flex;
+    height: 5.25rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--page-gutter);
+    color: var(--cream);
+    transition:
+      background-color 400ms ease,
+      color 400ms ease,
+      border-color 400ms ease;
+  }
+
+  .site-header[data-scrolled="true"],
+  .site-header[data-menu-open="true"] {
+    color: var(--ink);
+    border-bottom: 1px solid var(--hairline);
+    background: var(--cream);
+  }
+
+  .brand-mark {
+    position: relative;
+    z-index: 52;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .brand-mark img {
+    width: clamp(8.25rem, 11vw, 9.6rem);
+    height: auto;
+    filter: brightness(0) invert(1);
+    transition: filter 400ms ease;
+  }
+
+  .site-header[data-scrolled="true"] .brand-mark img,
+  .site-header[data-menu-open="true"] .brand-mark img {
+    filter: none;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.6vw, 2.75rem);
+  }
+
+  .nav-link {
+    position: relative;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0.55rem;
+    left: 0;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--accent);
+    content: "";
+    transition: transform 300ms ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="location"]::after {
+    transform: scaleX(1);
+  }
+
+  .nav-cta {
+    min-height: 42px;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    position: relative;
+    z-index: 52;
+    width: 48px;
+    height: 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    transition: transform 350ms ease;
+  }
+
+  .site-header[data-menu-open="true"] .menu-toggle span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .site-header[data-menu-open="true"] .menu-toggle span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    z-index: 51;
+    inset: 0;
+    display: grid;
+    align-items: center;
+    padding: 6.5rem var(--page-gutter) 2rem;
+    visibility: hidden;
+    opacity: 0;
+    background: var(--cream);
+    transition:
+      opacity 650ms var(--ease-out),
+      visibility 650ms;
+  }
+
+  .mobile-menu[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .mobile-menu__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(0.25rem, 2vh, 1rem);
+  }
+
+  .mobile-menu__link {
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 15vw, 5.25rem);
+    font-weight: 300;
+    line-height: 1.05;
+    text-decoration: none;
+  }
+
+  .mobile-menu__cta {
+    margin-top: clamp(2rem, 7vh, 4rem);
+  }
+
+  @media (max-width: 899px) {
+    .site-header {
+      height: 4.5rem;
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: flex;
+    }
+  }
+</style>

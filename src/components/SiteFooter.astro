@@ -1,0 +1,93 @@
+---
+import { site } from "../config/site";
+---
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <a class="footer-brand" href="/#home" aria-label="Andreily Collections home" data-home-link>
+      <img src="/logo.svg" width="154" height="36" alt="Andreily Collections" loading="lazy" />
+    </a>
+    <p>{site.slogan}</p>
+    <a class="text-link footer-instagram" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+      Instagram <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="footer-bottom">
+    <small>© {new Date().getFullYear()} {site.name}</small>
+    <a class="text-link" href="#home" data-back-to-top>Back to top ↑</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 3rem var(--page-gutter) 1.25rem;
+  }
+
+  .footer-main,
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .footer-main {
+    padding-bottom: 2.5rem;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .footer-brand img {
+    width: 9.2rem;
+    height: auto;
+  }
+
+  .footer-main p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+
+  .text-link {
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.45rem;
+  }
+
+  .footer-bottom {
+    min-height: 3.5rem;
+    border-top: 1px solid var(--hairline);
+    color: rgb(17 17 17 / 68%);
+  }
+
+  .footer-bottom small {
+    font-size: 0.75rem;
+  }
+
+  .footer-instagram {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 650px) {
+    .site-footer {
+      padding-top: 2.5rem;
+    }
+
+    .footer-main {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.8rem;
+      padding-bottom: 1.75rem;
+    }
+
+    .footer-main p {
+      font-size: 1.15rem;
+    }
+  }
+</style>

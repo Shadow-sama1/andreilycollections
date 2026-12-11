@@ -1,0 +1,337 @@
+---
+import "../styles/tokens.css";
+import SEO from "../components/SEO.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { site } from "../config/site";
+import cormorantRegular from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url";
+import jostRegular from "@fontsource/jost/files/jost-latin-400-normal.woff2?url";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const baseUrl = Astro.site ?? new URL(site.siteUrl);
+const businessUrl = baseUrl.href.replace(/\/$/, "");
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    slogan: site.slogan,
+    url: businessUrl,
+    logo: new URL("/logo.svg", baseUrl).href,
+    image: new URL("/images/andreily-social.jpg", baseUrl).href,
+    sameAs: [site.instagramUrl],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: businessUrl,
+    inLanguage: "en",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    name: site.name,
+    slogan: site.slogan,
+    url: businessUrl,
+    logo: new URL("/logo.svg", baseUrl).href,
+    image: new URL("/images/andreily-social.jpg", baseUrl).href,
+    sameAs: [site.instagramUrl],
+    areaServed: site.areaServed,
+  },
+];
+---
+
+<!doctype html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <SEO title={title} description={description} />
+    <link rel="preload" href="/preloader.svg" as="image" type="image/svg+xml" />
+    <link rel="preload" href={cormorantRegular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jostRegular} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+    <style is:global>
+      html.is-loading,
+      html.is-loading body {
+        overflow: hidden;
+      }
+
+      #preloader {
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: var(--cream, #f6f1e9);
+        opacity: 1;
+        transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #preloader img {
+        width: 72px;
+        height: 72px;
+        animation: preloader-breathe 2.2s ease-in-out infinite;
+      }
+
+      #preloader.is-leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @keyframes preloader-breathe {
+        0%,
+        100% {
+          opacity: 0.58;
+          transform: scale(0.96);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #preloader img {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #preloader {
+          display: none !important;
+        }
+
+        html.is-loading,
+        html.is-loading body {
+          overflow: auto !important;
+        }
+      </style>
+    </noscript>
+    <script is:inline>
+      document.documentElement.classList.add("has-js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="preloader" aria-hidden="true">
+      <img src="/preloader.svg" width="72" height="72" alt="" fetchpriority="high" />
+    </div>
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+    <script>
+      const preloader = document.querySelector<HTMLElement>("#preloader");
+      const startedAt = performance.now();
+      let dismissed = false;
+
+      const dismissPreloader = () => {
+        if (dismissed || !preloader) return;
+        dismissed = true;
+        const remaining = Math.max(0, 1200 - (performance.now() - startedAt));
+
+        window.setTimeout(() => {
+          preloader.classList.add("is-leaving");
+          const removePreloader = () => {
+            preloader.remove();
+            document.documentElement.classList.remove("is-loading");
+          };
+          preloader.addEventListener("transitionend", removePreloader, { once: true });
+          window.setTimeout(removePreloader, 1000);
+        }, remaining);
+      };
+
+      window.addEventListener("load", dismissPreloader, { once: true });
+      window.setTimeout(dismissPreloader, 4000);
+
+      const header = document.querySelector<HTMLElement>("[data-site-header]");
+      const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+      const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+      const menuLinks = Array.from(
+        document.querySelectorAll<HTMLElement>("#mobile-menu a[href]"),
+      );
+      const focusableMenuItems = () =>
+        Array.from(
+          mobileMenu?.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ) ?? [],
+        );
+
+      const closeMenu = (restoreFocus = false) => {
+        if (!header || !mobileMenu || !menuToggle) return;
+        header.dataset.menuOpen = "false";
+        mobileMenu.dataset.open = "false";
+        mobileMenu.setAttribute("aria-hidden", "true");
+        mobileMenu.inert = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        document.body.classList.remove("menu-open");
+        if (restoreFocus) menuToggle.focus();
+      };
+
+      const openMenu = () => {
+        if (!header || !mobileMenu || !menuToggle) return;
+        header.dataset.menuOpen = "true";
+        mobileMenu.dataset.open = "true";
+        mobileMenu.setAttribute("aria-hidden", "false");
+        mobileMenu.inert = false;
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Close navigation menu");
+        document.body.classList.add("menu-open");
+        window.setTimeout(() => {
+          if (menuToggle.getAttribute("aria-expanded") === "true") {
+            focusableMenuItems()[0]?.focus();
+          }
+        }, 0);
+      };
+
+      menuToggle?.addEventListener("click", () => {
+        if (menuToggle.getAttribute("aria-expanded") === "true") closeMenu();
+        else openMenu();
+      });
+
+      mobileMenu?.addEventListener("click", (event) => {
+        if (event.target === mobileMenu) closeMenu();
+      });
+
+      menuLinks.forEach((link) => link.addEventListener("click", () => closeMenu()));
+
+      document.addEventListener("focusin", (event) => {
+        if (
+          menuToggle?.getAttribute("aria-expanded") === "true" &&
+          event.target instanceof Node &&
+          mobileMenu &&
+          !mobileMenu.contains(event.target)
+        ) {
+          focusableMenuItems()[0]?.focus();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (menuToggle?.getAttribute("aria-expanded") !== "true") return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeMenu(true);
+          return;
+        }
+
+        if (event.key === "Tab") {
+          const items = focusableMenuItems();
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (!mobileMenu?.contains(document.activeElement)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first)?.focus();
+          } else if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+          }
+        }
+      });
+
+      const closeMenuOnDesktop = window.matchMedia("(min-width: 900px)");
+      closeMenuOnDesktop.addEventListener("change", (event) => {
+        if (event.matches) closeMenu();
+      });
+
+      const updateHeader = () => {
+        if (header) header.dataset.scrolled = String(window.scrollY > 24);
+      };
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+
+      document.querySelectorAll<HTMLAnchorElement>("[data-home-link]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          history.replaceState(null, "", "/#home");
+          closeMenu();
+          document.querySelector("#home")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const observedSections = Array.from(
+        document.querySelectorAll<HTMLElement>("#home, #about, #collections, #contact"),
+      );
+      const navLinks = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]"),
+      );
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((link) => {
+              if (link.dataset.navSection === entry.target.id) {
+                link.setAttribute("aria-current", "location");
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" },
+      );
+      observedSections.forEach((section) => sectionObserver.observe(section));
+
+      const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12 },
+        );
+        revealItems.forEach((item) => revealObserver.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+
+      const backToTop = document.querySelector<HTMLAnchorElement>("[data-back-to-top]");
+      backToTop?.addEventListener("click", (event) => {
+        event.preventDefault();
+        document.querySelector("#home")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      const enquiryForm = document.querySelector<HTMLFormElement>("[data-enquiry-form]");
+      const formStatus = document.querySelector<HTMLElement>("[data-form-status]");
+      enquiryForm?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!formStatus) return;
+        formStatus.textContent = "Sending your note…";
+        const values = new FormData(enquiryForm);
+        const payload = Object.fromEntries(values.entries());
+
+        try {
+          const response = await fetch("/api/enquiry", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const result = (await response.json()) as { message?: string };
+          if (!response.ok) throw new Error(result.message ?? "Please try again shortly.");
+          formStatus.textContent = result.message ?? "Thank you. Your note is on its way.";
+          enquiryForm.reset();
+        } catch (error) {
+          formStatus.textContent =
+            error instanceof Error ? error.message : "Something went wrong. Please try again.";
+        }
+      });
+    </script>
+  </body>
+</html>

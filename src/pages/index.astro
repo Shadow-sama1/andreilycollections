@@ -1,0 +1,691 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, whatsappLink } from "../config/site";
+import heroImage from "../assets/images/campaign-hero.jpg";
+import sculptedLook from "../assets/images/look-sculpted.jpg";
+import tailoredLook from "../assets/images/look-tailored.jpg";
+import eveningLook from "../assets/images/look-evening.jpg";
+import softLook from "../assets/images/look-soft.jpg";
+import modernLook from "../assets/images/look-modern.jpg";
+import signatureLook from "../assets/images/look-signature.jpg";
+import statementImage from "../assets/images/campaign-statement.jpg";
+
+const looks = [
+  { name: "The Sculpted Set", image: sculptedLook, width: 1200, height: 1600, className: "look--tall" },
+  { name: "The Tailored Edit", image: tailoredLook, width: 1200, height: 1500, className: "look--offset" },
+  { name: "After Hours", image: eveningLook, width: 1100, height: 1400, className: "look--short" },
+  { name: "Soft Structure", image: softLook, width: 1200, height: 1500, className: "look--offset" },
+  { name: "The Modern Classic", image: modernLook, width: 1100, height: 1400, className: "look--short" },
+  { name: "Signature Form", image: signatureLook, width: 1200, height: 1600, className: "look--tall" },
+];
+---
+
+<BaseLayout>
+  <main id="main-content">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <Picture
+        class="hero__image"
+        src={heroImage}
+        alt="Andreily Collections campaign portrait in a refined, sculptural outfit"
+        formats={["avif", "webp"]}
+        sizes="100vw"
+        quality={82}
+        width={2200}
+        height={1600}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <p class="eyebrow">Andreily Collections</p>
+        <h1 id="hero-title">{site.slogan}</h1>
+        <p class="hero__descriptor">{site.description}</p>
+        <a
+          class="button button--light"
+          href={site.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get Your Wears
+        </a>
+      </div>
+      <a class="hero__scroll text-link" href="#about" aria-label="Scroll to discover">
+        <span aria-hidden="true"></span>
+        Discover
+      </a>
+    </section>
+
+    <section class="about section-pad" id="about" aria-labelledby="about-title">
+      <div class="about__aside reveal">
+        <p class="eyebrow">The house</p>
+        <p class="about__aside-note">Considered in every detail.<br />Made to feel like you.</p>
+      </div>
+      <div class="about__content reveal">
+        <h2 id="about-title">Refined pieces.<br /><em>Made for you.</em></h2>
+        <p class="about__copy">
+          Thoughtful design, confident dressing, and a fit that feels entirely your own.
+        </p>
+        <ul class="service-list">
+          <li>Ready-to-wear</li>
+          <li>Made-to-order</li>
+          <li>Styled for you</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="collections section-pad" id="collections" aria-labelledby="collections-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">A considered wardrobe</p>
+          <h2 id="collections-title">Pieces with <em>presence.</em></h2>
+        </div>
+        <p>Made for the way you move.</p>
+      </div>
+
+      <div class="collection-grid">
+        {looks.map((look, index) => (
+          <a
+            class:list={["collection-card", look.className, "reveal"]}
+            href={whatsappLink(`Hello Andreily Collections, I'm interested in ${look.name}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Enquire about ${look.name} on WhatsApp`}
+          >
+            <span class="collection-card__image">
+              <Picture
+                src={look.image}
+                alt={`${look.name}, an editorial Andreily Collections fashion look`}
+                formats={["avif", "webp"]}
+                sizes="(max-width: 700px) 48vw, (max-width: 1100px) 45vw, 30vw"
+                quality={82}
+                width={look.width}
+                height={look.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="collection-card__number">0{index + 1}</span>
+            </span>
+            <span class="collection-caption">
+              {look.name}
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="statement" aria-label="Andreily Collections campaign">
+      <Picture
+        class="statement__image"
+        src={statementImage}
+        alt="A quiet, sun-washed fashion campaign portrait"
+        formats={["avif", "webp"]}
+        sizes="100vw"
+        quality={82}
+        width={2000}
+        height={1100}
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="statement__shade"></div>
+      <p class="statement__line reveal">Wear what feels like you.</p>
+    </section>
+
+    <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
+      <div class="contact__intro reveal">
+        <p class="eyebrow">Your next favourite, starts here</p>
+        <h2 id="contact-title">Let’s make it <em>yours.</em></h2>
+        <p>Tell us what you have in mind. We’ll take it from here.</p>
+        <a
+          class="button button--light contact__cta"
+          href={site.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get Your Wears
+        </a>
+        <span class="contact__divider" aria-hidden="true">or leave us a note</span>
+      </div>
+
+      <form class="enquiry-form reveal" data-enquiry-form>
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <label class="form-field">
+          <span class="form-label">Your name</span>
+          <input name="name" type="text" autocomplete="name" maxlength="80" required />
+        </label>
+        <label class="form-field">
+          <span class="form-label">Phone or email</span>
+          <input name="contact" type="text" autocomplete="email" maxlength="120" required />
+        </label>
+        <label class="form-field">
+          <span class="form-label">A little about what you’re looking for</span>
+          <textarea name="message" rows="3" maxlength="1000" required></textarea>
+        </label>
+        <button class="button button--light form-submit" type="submit">Send an enquiry</button>
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .section-pad {
+    padding: clamp(5rem, 11vw, 10.5rem) var(--page-gutter);
+  }
+
+  .hero {
+    position: relative;
+    display: flex;
+    min-height: min(920px, 100svh);
+    min-height: max(680px, 100svh);
+    align-items: flex-end;
+    overflow: hidden;
+    color: var(--cream);
+    background: #82786e;
+  }
+
+  .hero__image,
+  .hero__shade,
+  .statement__image,
+  .statement__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__image :global(img),
+  .statement__image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__image :global(img) {
+    object-position: center 42%;
+  }
+
+  .hero__shade {
+    background:
+      linear-gradient(90deg, rgb(15 14 13 / 44%) 0%, rgb(15 14 13 / 14%) 66%, transparent 100%),
+      linear-gradient(0deg, rgb(15 14 13 / 38%) 0%, transparent 58%);
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    width: min(860px, 78vw);
+    padding: clamp(8rem, 18vh, 13rem) var(--page-gutter) clamp(6rem, 12vh, 9.5rem);
+  }
+
+  .hero__content .eyebrow {
+    color: #dec7a1;
+    margin-bottom: clamp(1rem, 2.5vh, 2rem);
+  }
+
+  .hero h1 {
+    max-width: 820px;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8.6vw, 8.4rem);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 0.88;
+    text-wrap: balance;
+  }
+
+  .hero__descriptor {
+    margin: clamp(1.25rem, 3vh, 2rem) 0 2rem;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    letter-spacing: 0.015em;
+  }
+
+  .hero__scroll {
+    position: absolute;
+    z-index: 1;
+    right: var(--page-gutter);
+    bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .hero__scroll span {
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.85fr) minmax(0, 1.5fr);
+    gap: clamp(2.5rem, 11vw, 11rem);
+  }
+
+  .about__aside {
+    padding-top: 0.8rem;
+  }
+
+  .about__aside-note {
+    margin: 3.75rem 0 0;
+    color: rgb(17 17 17 / 62%);
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    line-height: 1.25;
+  }
+
+  .about h2,
+  .section-heading h2,
+  .contact h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 6.6vw, 6.4rem);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+  }
+
+  .about h2 em,
+  .section-heading h2 em,
+  .contact h2 em {
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  .about__copy {
+    max-width: 440px;
+    margin: 1.75rem 0 2.5rem;
+    color: rgb(17 17 17 / 68%);
+    font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  }
+
+  .service-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+    list-style: none;
+  }
+
+  .service-list li {
+    padding: 1rem 0.5rem 0 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .service-list li + li {
+    border-left: 1px solid var(--hairline);
+    padding-left: 1rem;
+  }
+
+  .collections {
+    background: #f0eae1;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(3rem, 7vw, 6.5rem);
+  }
+
+  .section-heading > p {
+    margin: 0 0 0.5rem;
+    color: rgb(17 17 17 / 66%);
+  }
+
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.7vw, 2.8rem);
+    row-gap: clamp(2.5rem, 6vw, 6rem);
+  }
+
+  .collection-card {
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .look--offset {
+    margin-top: clamp(2rem, 8vw, 7.5rem);
+  }
+
+  .look--short {
+    margin-top: clamp(0.5rem, 3vw, 3rem);
+  }
+
+  .collection-card__image {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #ded6cb;
+  }
+
+  .look--tall .collection-card__image {
+    aspect-ratio: 0.77;
+  }
+
+  .look--offset .collection-card__image {
+    aspect-ratio: 0.82;
+  }
+
+  .look--short .collection-card__image {
+    aspect-ratio: 0.88;
+  }
+
+  .collection-card__image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1400ms var(--ease-out);
+  }
+
+  .collection-card:hover .collection-card__image :global(img),
+  .collection-card:focus-visible .collection-card__image :global(img) {
+    transform: scale(1.05);
+  }
+
+  .collection-card__number {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid rgb(246 241 233 / 70%);
+    color: var(--cream);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .collection-caption {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--hairline);
+    padding: 0.65rem 0;
+  }
+
+  .collection-caption span {
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+
+  .statement {
+    position: relative;
+    display: grid;
+    min-height: clamp(420px, 58vw, 760px);
+    overflow: hidden;
+    place-items: center;
+    color: var(--cream);
+    background: #71685f;
+  }
+
+  .statement__image :global(img) {
+    object-position: center 38%;
+  }
+
+  .statement__shade {
+    background: rgb(17 17 17 / 25%);
+  }
+
+  .statement__line {
+    position: relative;
+    max-width: 90%;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 9vw, 8.5rem);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+    gap: clamp(4rem, 12vw, 12rem);
+    color: var(--cream);
+    background: var(--ink);
+  }
+
+  .contact .eyebrow {
+    color: #d6bd94;
+  }
+
+  .contact h2 {
+    max-width: 700px;
+    font-size: clamp(3.5rem, 7.5vw, 7.5rem);
+  }
+
+  .contact__intro > p:not(.eyebrow) {
+    max-width: 350px;
+    margin: 1.6rem 0 1.75rem;
+    color: rgb(246 241 233 / 72%);
+  }
+
+  .contact__cta {
+    min-width: 190px;
+  }
+
+  .contact__divider {
+    display: block;
+    margin-top: 2.4rem;
+    color: rgb(246 241 233 / 54%);
+    font-size: 0.73rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .enquiry-form {
+    align-self: end;
+    padding-bottom: 0.5rem;
+  }
+
+  .form-field {
+    display: block;
+    margin-bottom: 1.6rem;
+  }
+
+  .form-label {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: rgb(246 241 233 / 76%);
+    font-size: 0.63rem;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-bottom: 1px solid var(--hairline-light);
+    border-radius: 0;
+    padding: 0.55rem 0;
+    color: var(--cream);
+    background: transparent;
+    resize: vertical;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  .form-submit {
+    color: var(--cream);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .form-submit:hover {
+    color: var(--ink);
+  }
+
+  .form-status {
+    min-height: 1.6rem;
+    margin: 0.75rem 0 0;
+    color: #dec7a1;
+    font-size: 0.88rem;
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 900px) {
+    .about {
+      grid-template-columns: 0.65fr 1.35fr;
+      gap: 3rem;
+    }
+
+    .collection-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.25rem;
+      row-gap: 2rem;
+    }
+
+    .look--offset,
+    .look--short {
+      margin-top: 0;
+    }
+
+    .collection-card:nth-child(even) {
+      margin-top: 4rem;
+    }
+
+    .collection-card:nth-child(odd) {
+      margin-top: 0;
+    }
+
+    .contact {
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 0.8fr);
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      min-height: 750px;
+      min-height: 100svh;
+      max-height: 980px;
+    }
+
+    .hero__image :global(img) {
+      object-position: 58% center;
+    }
+
+    .hero__shade {
+      background:
+        linear-gradient(0deg, rgb(15 14 13 / 54%) 0%, rgb(15 14 13 / 10%) 85%),
+        linear-gradient(90deg, rgb(15 14 13 / 16%) 0%, transparent 100%);
+    }
+
+    .hero__content {
+      width: 100%;
+      padding: 8rem var(--page-gutter) 7.5rem;
+    }
+
+    .hero h1 {
+      max-width: 560px;
+      font-size: clamp(3.6rem, 16vw, 5.5rem);
+    }
+
+    .hero__scroll {
+      right: auto;
+      bottom: 2rem;
+      left: var(--page-gutter);
+    }
+
+    .about {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .about__aside-note {
+      margin-top: 1.7rem;
+    }
+
+    .about h2,
+    .section-heading h2 {
+      font-size: clamp(3.4rem, 14vw, 5rem);
+    }
+
+    .service-list li {
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+    }
+
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .collection-grid {
+      column-gap: 0.9rem;
+      row-gap: 1.6rem;
+    }
+
+    .collection-card:nth-child(even) {
+      margin-top: 2.5rem;
+    }
+
+    .collection-caption {
+      min-height: 3rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+    }
+
+    .collection-card__number {
+      top: 0.5rem;
+      left: 0.5rem;
+      width: 1.7rem;
+      height: 1.7rem;
+    }
+
+    .statement {
+      min-height: 480px;
+    }
+
+    .contact {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+
+    .contact h2 {
+      font-size: clamp(3.75rem, 16vw, 5.8rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collection-card__image :global(img) {
+      transition: none;
+    }
+
+    .collection-card:hover .collection-card__image :global(img),
+    .collection-card:focus-visible .collection-card__image :global(img) {
+      transform: none;
+    }
+  }
+</style>
